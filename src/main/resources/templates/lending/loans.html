@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Loans - BookHaven</title>
+</head>
+<body>
+<main class="container" th:replace="~{fragments/layout :: layout(~{::section})}">
+<section>
+    <div class="page-header">
+        <h1>Loans</h1>
+        <div class="actions">
+            <a th:href="@{/lending/checkout}" class="btn btn-primary">Checkout</a>
+            <a th:href="@{/lending/return}" class="btn btn-secondary">Return</a>
+            <a th:href="@{/lending/holds}" class="btn btn-secondary">Holds</a>
+            <a th:href="@{/lending/fines}" class="btn btn-secondary">Fines</a>
+        </div>
+    </div>
+
+    <form th:action="@{/lending/loans}" method="get" class="search-form">
+        <input type="number" name="memberId" th:value="${memberId}" placeholder="Filter by Member ID"/>
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+
+    <div th:if="${#lists.isEmpty(loans)}" class="alert alert-info">
+        No loans found.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(loans)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Copy</th>
+                <th>Member</th>
+                <th>Borrowed</th>
+                <th>Due</th>
+                <th>Returned</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="loan : ${loans}">
+                <td th:text="${loan.id()}">1</td>
+                <td th:text="${loan.copyId()}">10</td>
+                <td th:text="${loan.memberId()}">5</td>
+                <td th:text="${loan.borrowedAt()}">2024-01-01</td>
+                <td th:text="${loan.dueAt()}">2024-01-15</td>
+                <td th:text="${loan.returnedAt() != null ? loan.returnedAt() : '—'}">—</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${loan.status() == 'ACTIVE' ? 'badge-active' : (loan.status() == 'OVERDUE' ? 'badge-inactive' : 'badge-info')}"
+                          th:text="${loan.status()}">ACTIVE</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</main>
+</body>
+</html>

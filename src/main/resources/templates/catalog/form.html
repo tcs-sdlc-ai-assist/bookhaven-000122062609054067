@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Book Form - BookHaven</title>
+</head>
+<body>
+<main class="container" th:replace="~{fragments/layout :: layout(~{::section})}">
+<section>
+    <h1 th:text="${bookId != null ? 'Edit Book' : 'Add Book'}">Book Form</h1>
+
+    <div class="form-card">
+        <form th:if="${bookId != null}"
+              th:action="@{/catalog/{id}/edit(id=${bookId})}"
+              method="post">
+            <div class="form-group">
+                <label for="isbn">ISBN</label>
+                <input type="text" id="isbn" name="isbn" th:value="${book.isbn()}" maxlength="13" required/>
+                <div th:if="${#fields.hasErrors('isbn')}" class="field-error" th:errors="*{isbn}">ISBN error</div>
+            </div>
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" th:value="${book.title()}" maxlength="255" required/>
+                <div th:if="${#fields.hasErrors('title')}" class="field-error" th:errors="*{title}">Title error</div>
+            </div>
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" th:value="${book.author()}" maxlength="255" required/>
+                <div th:if="${#fields.hasErrors('author')}" class="field-error" th:errors="*{author}">Author error</div>
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="number" id="year" name="year" th:value="${book.year()}" min="1800" required/>
+                <div th:if="${#fields.hasErrors('year')}" class="field-error" th:errors="*{year}">Year error</div>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Update Book</button>
+                <a th:href="@{/catalog}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+        <form th:if="${bookId == null}"
+              th:action="@{/catalog/save}" th:object="${book}"
+              method="post">
+            <div class="form-group">
+                <label for="isbn-new">ISBN</label>
+                <input type="text" id="isbn-new" th:field="*{isbn}" maxlength="13" required/>
+                <div th:if="${#fields.hasErrors('isbn')}" class="field-error" th:errors="*{isbn}">ISBN error</div>
+            </div>
+            <div class="form-group">
+                <label for="title-new">Title</label>
+                <input type="text" id="title-new" th:field="*{title}" maxlength="255" required/>
+                <div th:if="${#fields.hasErrors('title')}" class="field-error" th:errors="*{title}">Title error</div>
+            </div>
+            <div class="form-group">
+                <label for="author-new">Author</label>
+                <input type="text" id="author-new" th:field="*{author}" maxlength="255" required/>
+                <div th:if="${#fields.hasErrors('author')}" class="field-error" th:errors="*{author}">Author error</div>
+            </div>
+            <div class="form-group">
+                <label for="year-new">Year</label>
+                <input type="number" id="year-new" th:field="*{year}" min="1800" required/>
+                <div th:if="${#fields.hasErrors('year')}" class="field-error" th:errors="*{year}">Year error</div>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Save Book</button>
+                <a th:href="@{/catalog}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+</main>
+</body>
+</html>

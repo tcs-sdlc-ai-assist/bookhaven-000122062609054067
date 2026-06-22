@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+*.iml
+.env
+*.class
+out/
+gradle/wrapper/gradle-wrapper.jar
+gradlew
+gradlew.bat

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <title>BookHaven</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/catalog}">BookHaven</a>
+            <ul class="navbar-links">
+                <li><a th:href="@{/catalog}">Catalog</a></li>
+                <li><a th:href="@{/lending/loans}">Lending</a></li>
+                <li sec:authorize="hasRole('STAFF')"><a th:href="@{/members}">Members</a></li>
+                <li sec:authorize="hasRole('STAFF')"><a th:href="@{/reports/overdue}">Reports</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-secondary">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" th:fragment="layout(content)">
+        <div th:replace="${content}">
+            <!-- Page content inserted here -->
+        </div>
+    </main>
+</body>
+</html>

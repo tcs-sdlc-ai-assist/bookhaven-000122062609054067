@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Holds - BookHaven</title>
+</head>
+<body>
+<main class="container" th:replace="~{fragments/layout :: layout(~{::section})}">
+<section>
+    <div class="page-header">
+        <h1>Holds</h1>
+        <a th:href="@{/lending/loans}" class="btn btn-secondary">Back to Loans</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(holds)}" class="alert alert-info">
+        No holds found.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(holds)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Queued At</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="hold : ${holds}">
+                <td th:text="${hold.id()}">1</td>
+                <td th:text="${hold.bookId()}">10</td>
+                <td th:text="${hold.memberId()}">5</td>
+                <td th:text="${hold.queuedAt()}">2024-01-01T00:00:00Z</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${hold.status() == 'ACTIVE' ? 'badge-active' : 'badge-info'}"
+                          th:text="${hold.status()}">ACTIVE</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</main>
+</body>
+</html>

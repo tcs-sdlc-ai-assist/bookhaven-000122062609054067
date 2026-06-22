@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Book Detail - BookHaven</title>
+</head>
+<body>
+<main class="container" th:replace="~{fragments/layout :: layout(~{::section})}">
+<section>
+    <div class="page-header">
+        <h1 th:text="${book.title()}">Book Title</h1>
+        <a th:href="@{/catalog}" class="btn btn-secondary">Back to Catalog</a>
+    </div>
+
+    <dl class="detail-grid">
+        <dt>ISBN</dt>
+        <dd th:text="${book.isbn()}">978-0-00</dd>
+        <dt>Title</dt>
+        <dd th:text="${book.title()}">Title</dd>
+        <dt>Author</dt>
+        <dd th:text="${book.author()}">Author</dd>
+        <dt>Year</dt>
+        <dd th:text="${book.year()}">2024</dd>
+    </dl>
+
+    <h2>Copies</h2>
+
+    <div th:if="${book.copies() == null || book.copies().isEmpty()}" class="alert alert-info">
+        No copies registered for this book.
+    </div>
+
+    <table th:if="${book.copies() != null && !book.copies().isEmpty()}">
+        <thead>
+            <tr>
+                <th>Barcode</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="copy : ${book.copies()}">
+                <td th:text="${copy.barcode()}">ABC-001</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${copy.status() == 'AVAILABLE' ? 'badge-active' : 'badge-info'}"
+                          th:text="${copy.status()}">AVAILABLE</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Add Copy</h3>
+    <div class="form-card">
+        <form th:action="@{/catalog/{id}/copies(id=${book.id()})}" method="post">
+            <div class="form-group">
+                <label for="barcode">Barcode</label>
+                <input type="text" id="barcode" name="barcode" maxlength="32" required/>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Copy</button>
+        </form>
+    </div>
+</section>
+</main>
+</body>
+</html>

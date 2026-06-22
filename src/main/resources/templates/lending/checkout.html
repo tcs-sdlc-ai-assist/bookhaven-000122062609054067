@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Checkout - BookHaven</title>
+</head>
+<body>
+<main class="container" th:replace="~{fragments/layout :: layout(~{::section})}">
+<section>
+    <h1>Checkout Copy</h1>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}">Error message</div>
+
+    <div class="form-card">
+        <form th:action="@{/lending/checkout}" method="post">
+            <div class="form-group">
+                <label for="copyId">Copy ID</label>
+                <input type="number" id="copyId" name="copyId" required/>
+            </div>
+            <div class="form-group">
+                <label for="memberId">Member ID</label>
+                <input type="number" id="memberId" name="memberId" required/>
+            </div>
+            <div class="form-group">
+                <label for="dueAt">Due Date</label>
+                <input type="date" id="dueAt" name="dueAt" required/>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Checkout</button>
+                <a th:href="@{/lending/loans}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+</main>
+</body>
+</html>
